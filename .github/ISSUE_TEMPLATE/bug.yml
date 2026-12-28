@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw. A picture helps; hide anything private.
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Nightfall version
+      placeholder: "1.8.3"
+    validations: {required: true}
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and screen
+      placeholder: "Windows 11 25H2, 1920 x 1080 at 100%"
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the log
+      description: From %LOCALAPPDATA%\Nightfall\log.txt. Remove anything private first.
+      render: text
