@@ -1,0 +1,17 @@
+1 ICON "../res/nightfall.ico"
+101 10 "../res/main500.ttf"
+102 10 "../res/main700.ttf"
+103 10 "../res/mono.ttf"
+1 24 "app.manifest"
+111 10 "../res/term-regular.ttf"
+112 10 "../res/term-bold.ttf"
+110 10 "../res/terminal.ps1"
+1 VERSIONINFO
+FILEVERSION 1,8,3,0
+PRODUCTVERSION 1,8,3,0
+FILEOS 0x40004
+FILETYPE 0x1
+{
+  BLOCK "StringFileInfo" { BLOCK "040904b0" { VALUE "FileDescription", "Nightfall" VALUE "ProductName", "Nightfall" VALUE "FileVersion", "1.8.3" VALUE "ProductVersion", "1.8.3" VALUE "OriginalFilename", "Nightfall.exe" } }
+  BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}
