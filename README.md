@@ -22,7 +22,7 @@ all wearing the colors of your wallpaper.
 
 [Showcase](#showcase) · [Features](#features) · [Install](#install) · [Shortcuts](#shortcuts) · [FAQ](#faq) · [Build](#build-from-source)
 
-<img src="docs/desktop-cozy.jpg" alt="Nightfall over a cozy lantern-lit shop in the rain, with a slim bar at the top of the screen">
+<img src="docs/demo.webp" alt="The wallpaper changes, and the bar and windows take on its colors">
 
 </div>
 
