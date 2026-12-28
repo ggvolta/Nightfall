@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="docs/icon.png" width="112" alt="Nightfall icon">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/logo-light.png">
+  <img src="docs/logo-dark.png" width="600" alt="Nightfall">
+</picture>
 
-# Nightfall
+<br>
 
 **A complete desktop for Windows, in one small program.**
 
@@ -19,7 +22,7 @@ all wearing the colors of your wallpaper.
 
 [Showcase](#showcase) · [Features](#features) · [Install](#install) · [Shortcuts](#shortcuts) · [FAQ](#faq) · [Build](#build-from-source)
 
-<img src="docs/desktop-darkest.jpg" alt="Nightfall over a dark cyberpunk city, with a slim bar at the top of the screen">
+<img src="docs/desktop-cozy.jpg" alt="Nightfall over a cozy lantern-lit shop in the rain, with a slim bar at the top of the screen">
 
 </div>
 
@@ -38,11 +41,11 @@ The same setup with four wallpapers. Nothing was changed by hand: **Match wallpa
 
 <table>
 <tr>
+<td width="50%"><img src="docs/desktop-cozy.jpg" alt="Rainy forest shop with a dark green bar"></td>
 <td width="50%"><img src="docs/desktop-ephemeral.jpg" alt="Snowy street at night with a warm brown bar"></td>
-<td width="50%"><img src="docs/desktop-blade.jpg" alt="Red and black portrait with a deep red bar"></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/desktop-cozy.jpg" alt="Rainy forest shop with a dark green bar"></td>
+<td width="50%"><img src="docs/desktop-blade.jpg" alt="Red and black portrait with a deep red bar"></td>
 <td width="50%"><img src="docs/desktop-darkest.jpg" alt="Cyberpunk city with a blue-black bar"></td>
 </tr>
 </table>
