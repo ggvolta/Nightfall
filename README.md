@@ -84,6 +84,8 @@ Opens with `Ctrl+Shift+Esc`. See what uses the processor, memory, disk and graph
 
 Pictures, videos and Wallpaper Engine in one place. Live wallpapers pause in fullscreen games and rest while the PC is locked.
 
+**Nightfall comes without wallpapers.** It keeps the one you already have and matches its colors to it. Press <kbd>Alt</kbd> + <kbd>W</kbd> and choose **Add wallpapers** to add your own pictures and videos.
+
 <img src="docs/wallpapers.jpg" alt="The wallpaper page in settings">
 
 ### Search, weather and menus
@@ -116,6 +118,7 @@ Pictures, videos and Wallpaper Engine in one place. Live wallpapers pause in ful
 
 1. Download **[Nightfall-Setup.exe](https://github.com/ggvolta/Nightfall/releases/latest/download/Nightfall-Setup.exe)**.
 2. Double-click it and choose **Yes**.
+3. Press <kbd>Alt</kbd> + <kbd>W</kbd> to add your wallpapers. The list starts empty.
 
 To update, run a newer version the same way. Your settings stay.
 
@@ -146,6 +149,12 @@ To update, run a newer version the same way. Your settings stay.
 <summary><b>How do I remove it?</b></summary>
 <br>
 Windows Settings > Apps > Installed apps > Nightfall > Uninstall. The taskbar, File Explorer and your own terminal settings come back. Your files and wallpapers stay.
+</details>
+
+<details>
+<summary><b>Are the wallpapers in the pictures included?</b></summary>
+<br>
+No. They belong to their creators, who are named under <a href="#credits">Credits</a>. Nightfall starts with the wallpaper you already use, and you add your own.
 </details>
 
 <details>
