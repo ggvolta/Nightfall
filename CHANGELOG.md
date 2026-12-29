@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2
+- The first icon in the bar opens three views: vertical, horizontal and single. Each workspace remembers its own. Alt+D switches between them.
+- The Start menu, search and notification panel close when you click the desktop or the top bar.
+
 ## 1.9.1
 - Files shows how much space is free on every drive, next to what is used. It turns red when a drive is almost full.
 - A Help page with first steps and every shortcut. It opens once after a first install.

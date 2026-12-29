@@ -7,11 +7,11 @@
 112 10 "../res/term-bold.ttf"
 110 10 "../res/terminal.ps1"
 1 VERSIONINFO
-FILEVERSION 1,9,1,0
-PRODUCTVERSION 1,9,1,0
+FILEVERSION 1,9,2,0
+PRODUCTVERSION 1,9,2,0
 FILEOS 0x40004
 FILETYPE 0x1
 {
-  BLOCK "StringFileInfo" { BLOCK "040904b0" { VALUE "FileDescription", "Nightfall" VALUE "ProductName", "Nightfall" VALUE "FileVersion", "1.9.1" VALUE "ProductVersion", "1.9.1" VALUE "OriginalFilename", "Nightfall.exe" } }
+  BLOCK "StringFileInfo" { BLOCK "040904b0" { VALUE "FileDescription", "Nightfall" VALUE "ProductName", "Nightfall" VALUE "FileVersion", "1.9.2" VALUE "ProductVersion", "1.9.2" VALUE "OriginalFilename", "Nightfall.exe" } }
   BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
 }

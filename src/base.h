@@ -66,7 +66,7 @@ struct Hit { R r; std::function<void(int)> click; std::function<void(float)> dra
 struct Popup { Surf s; float w=300,h=200; int ax=0; std::function<void(G&,Popup&)> draw; std::vector<Hit> hits; float mx=-1,my=-1; int dragI=-1; int id=0; DWORD closed=0;
   void toggle(int id,float w,float h,int anchorX,std::function<void(G&,Popup&)> d); void resize(float w,float h); void close(); void redraw(); bool open(){return id!=0;} bool hot(R r){return r.in(mx,my);} void hit(R r,std::function<void(int)> f){hits.push_back({r,f,nullptr,nullptr});} };
 extern Popup gPop; void popInit(); void menuFrame(G&g);
-void popCalendar(int x); void popCpu(int x); void popMem(int x); void popWeather(int x); void popMedia(int x); void popControl(int x); void popTray(int x); void popMenu(int x); void popUpdate(int x);
+void popCalendar(int x); void popCpu(int x); void popMem(int x); void popWeather(int x); void popMedia(int x); void popControl(int x); void popTray(int x); void popMenu(int x); void popUpdate(int x); void popView(int x); void panelClose();
 
 // ---- services
 struct Stats { float cpu=0,mem=0; std::vector<float> hc,hm,hg; std::atomic<int> gpu{-1},gTemp{-1}; std::atomic<unsigned long long> gUsed{0},gTotal{0}; S gName; MEMORYSTATUSEX ms{}; float viz[12]={}; bool vizOn=false; }; extern Stats gStats; void statsTick(int n);
@@ -81,7 +81,7 @@ bool dndGet(); void dndSet(bool on); bool darkGet(); void darkSet(bool on); S pl
 void barInit(); void barDraw(); void barViz(); void barApps(); void barFlash(HWND h,bool on); void barStop(); void barReassert(); int barH(); void barShow(bool on);
 struct TrayIcon { HWND h; UINT id,cb,ver; GUID guid; bool hasGuid,hidden; S tip; HICON ic; uint32_t h0=0,h1=0; }; extern std::vector<TrayIcon> gTray; void trayInit(); void trayStop(); void trayClick(TrayIcon t,int btn); void taskbarHide(bool hide);
 S appLabel(HWND h); bool taskWindow(HWND h);
-struct WsInfo { int n; bool active,used; }; void wmInit(); void wmStop(); void wmEvent(DWORD ev,HWND h); bool wmHotkey(int id); std::vector<WsInfo> wmList(); void wmGo(int n); void wmToggleDir(); bool wmHoriz(); void wmActivate(HWND h); bool wmSeen(HWND h); bool wmFront(HWND h); void wmMinimize(HWND h); void wmClose(HWND h); void wmRelayout(); bool wmShows(HWND h); void wmPauseToggle(); void openTerminal();
+struct WsInfo { int n; bool active,used; }; void wmInit(); void wmStop(); void wmEvent(DWORD ev,HWND h); bool wmHotkey(int id); std::vector<WsInfo> wmList(); void wmGo(int n); void wmToggleDir(); int wmView(); void wmSetView(int v); bool wmHoriz(); void wmActivate(HWND h); bool wmSeen(HWND h); bool wmFront(HWND h); void wmMinimize(HWND h); void wmClose(HWND h); void wmRelayout(); bool wmShows(HWND h); void wmPauseToggle(); void openTerminal();
 void launcherInit(); void launcherToggle(); void launcherMsg(UINT m,WPARAM w,LPARAM l); void launcherShot(const S&dir); void launcherStop();
 void wallInit(); void wallPicker(); void wallSet(const S&path,bool animate); void wallStop(bool toNormal); void wallTick(); bool isVideo(const S&p); void wallShot(const S&dir); S wallFolder(); void wallReassert();
 // ---- app windows (Files, Settings): custom header, frosted background

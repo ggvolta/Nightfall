@@ -107,7 +107,7 @@ Pictures, videos and Wallpaper Engine in one place. Live wallpapers pause in ful
 
 | | |
 |---|---|
-| **Window tiling** | A grid that respects each app's smallest size. Drag to swap or resize. Nine workspaces. |
+| **Window tiling** | A grid that respects each app's smallest size. Vertical, horizontal or single view, one click away. Drag to swap or resize. Nine workspaces. |
 | **Top bar** | Apps, workspaces, clock, media, weather, CPU, RAM, GPU, battery and tray icons. |
 | **Sound** | A volume slider for every app. |
 | **Clipboard history** | The text you copied earlier. Kept in memory only, never written to disk. |
@@ -137,6 +137,7 @@ To update, run a newer version the same way. Your settings stay.
 | <kbd>Alt</kbd> + <kbd>W</kbd> | Wallpapers |
 | <kbd>Alt</kbd> + <kbd>,</kbd> | Settings |
 | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Clipboard history |
+| <kbd>Alt</kbd> + <kbd>D</kbd> | Switch between vertical, horizontal and single view |
 | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>1</kbd> to <kbd>9</kbd> | Send a window to a workspace |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> | Task Manager |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd> | Show the desktop, also from inside a game |
