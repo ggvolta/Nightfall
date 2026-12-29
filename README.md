@@ -84,7 +84,7 @@ Opens with `Ctrl+Shift+Esc`. See what uses the processor, memory, disk and graph
 
 Pictures, videos and Wallpaper Engine in one place. Live wallpapers pause in fullscreen games and rest while the PC is locked.
 
-**Nightfall comes without wallpapers.** It keeps the one you already have and matches its colors to it. Press <kbd>Alt</kbd> + <kbd>W</kbd> and choose **Add wallpapers** to add your own pictures and videos.
+**The wallpapers in these pictures are not included.** Nightfall keeps the one you already have and matches its colors to it. The wallpapers that come with Windows are there to start with. Press <kbd>Alt</kbd> + <kbd>W</kbd> and choose **Add wallpapers** to add your own pictures and videos.
 
 <img src="docs/wallpapers.jpg" alt="The wallpaper page in settings">
 
@@ -118,7 +118,7 @@ Pictures, videos and Wallpaper Engine in one place. Live wallpapers pause in ful
 
 1. Download **[Nightfall-Setup.exe](https://github.com/ggvolta/Nightfall/releases/latest/download/Nightfall-Setup.exe)**.
 2. Double-click it and choose **Yes**.
-3. Press <kbd>Alt</kbd> + <kbd>W</kbd> to add your wallpapers. The list starts empty.
+3. Press <kbd>Alt</kbd> + <kbd>W</kbd> to choose a wallpaper or add your own.
 
 To update, run a newer version the same way. Your settings stay.
 
@@ -154,7 +154,7 @@ Windows Settings > Apps > Installed apps > Nightfall > Uninstall. The taskbar, F
 <details>
 <summary><b>Are the wallpapers in the pictures included?</b></summary>
 <br>
-No. They belong to their creators, who are named under <a href="#credits">Credits</a>. Nightfall starts with the wallpaper you already use, and you add your own.
+No. They belong to their creators, who are named under <a href="#credits">Credits</a>. Nightfall starts with the wallpaper you already use and the ones that come with Windows, and you add your own.
 </details>
 
 <details>
@@ -166,7 +166,7 @@ No. Pictures and videos work without it. If you have it, its wallpapers appear i
 <details>
 <summary><b>What does it send over the internet?</b></summary>
 <br>
-Only the weather request: the coordinates of the chosen city, or the city name you search for, go to Open-Meteo. There is no account, no tracking and no advertising. Settings stay in <code>%LOCALAPPDATA%\Nightfall</code>.
+Two things. The weather: the coordinates of the chosen city, or the city name you search for, go to Open-Meteo. And once a day it asks GitHub for the newest version number, which you can turn off in Settings > Help. Nothing is downloaded or installed by itself. There is no account, no tracking and no advertising. Settings stay in <code>%LOCALAPPDATA%\Nightfall</code>.
 </details>
 
 <details>

@@ -1,5 +1,6 @@
 // Everything that lets the same program fit any PC: place and units for the weather, the terminal's font, a terminal for PCs without Windows Terminal, screen scale, battery.
 #include "base.h"
+#include <ctime>
 #include <tlhelp32.h>
 std::string http(const wchar_t*host,const S&path);
 static S wide(const std::string&s){ int k=MultiByteToWideChar(CP_UTF8,0,s.data(),(int)s.size(),0,0); S o(k,0); MultiByteToWideChar(CP_UTF8,0,s.data(),(int)s.size(),&o[0],k); return o; }
@@ -50,3 +51,15 @@ std::vector<Editor> editorsFound(){ S at[EN]; auto take=[&](int i,const S&p){ if
   std::vector<Editor> v; for(int i=0;i<EN;i++)if(!at[i].empty())v.push_back({EK[i].name,at[i]}); return v; }
 static S titleOf(const S&p){ S n=low(nameOf(p)); for(auto&e:EK)if(n==low(e.exe))return e.name; S o=nameOf(p); if(o.size()>4)o=o.substr(0,o.size()-4); if(!o.empty())o[0]=(wchar_t)towupper(o[0]); return o.substr(0,24); }
 bool editorNow(Editor&e){ S c=cfg(L"desktop",L"editor",L""); if(isFile(c)){ e={titleOf(c),c}; return true; } static std::vector<Editor> v; static DWORD at=0; if(!at||GetTickCount()-at>30000||(!v.empty()&&!isFile(v[0].exe))){ v=editorsFound(); at=GetTickCount()|1; } if(v.empty())return false; e=v[0]; return true; }
+
+// ---- is there a newer version? Asks GitHub once a day for the newest version number. Nothing about this PC is sent, and nothing is downloaded or installed.
+std::string http(const wchar_t*host,const S&path); static long vnum(const S&s){ int a=0,b=0,c=0; if(swscanf(s.c_str(),L"%d.%d.%d",&a,&b,&c)<1)return 0; return a*1000000L+b*1000L+c; }
+bool updateOn(){ return cfg(L"app",L"updates",L"1")!=L"0"; }
+int helperUpdate(){ std::string j;
+#ifdef NF_DEV
+  { FILE*f=_wfopen((gDir+L"\\testupdate.json").c_str(),L"rb"); if(f){ char b[4096]; size_t n=fread(b,1,4096,f); j.assign(b,n); fclose(f); } }
+#endif
+  if(j.empty())j=http(L"api.github.com",L"/repos/ggvolta/Nightfall/releases/latest"); size_t p=j.find("\"tag_name\""); if(p==std::string::npos)return 1; p=j.find(':',p); p=p==std::string::npos?p:j.find('"',p); if(p==std::string::npos)return 1; S v; for(p++;p<j.size()&&v.size()<16;p++){ char c=j[p]; if((c=='v'||c=='V')&&v.empty())continue; if((c<'0'||c>'9')&&c!='.')break; v+=(wchar_t)c; } if(!vnum(v))return 1; cfgSet(L"app",L"latest",v); HWND h=FindWindow(L"NightfallMain",0); if(h)PostMessage(h,WM_APP+77,0,0); return 0; }
+static S upd; S updateNew(){ return upd; }
+void updateLoad(){ S v=cfg(L"app",L"latest",L""); upd=updateOn()&&vnum(v)>vnum(kVer)&&v!=cfg(L"app",L"skip",L"")?v:L""; }
+void updateTick(int n){ if(n==3){ updateLoad(); if(!upd.empty())barDraw(); } if(n!=45&&n%3600)return; if(!updateOn())return; int now=(int)(time(0)/3600),was=_wtoi(cfg(L"app",L"asked",L"0").c_str()); if(now-was<20&&now>=was)return; cfgSet(L"app",L"asked",std::to_wstring(now)); HANDLE h=helper(L"--update"); if(h)CloseHandle(h); }
