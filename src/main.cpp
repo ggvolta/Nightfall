@@ -3,7 +3,7 @@
 #include <exdisp.h>
 #include <tlhelp32.h>
 #include <psapi.h>
-HWND gMain; HINSTANCE gInst; float gS=1; S gDir; RECT gMon; bool gShot=false; static UINT mShell,mTaskbar; static int tickN=0; static const wchar_t*CLS=L"NightfallMain"; static const wchar_t*VER=L"1.9.2"; const wchar_t*kVer=VER; void updateLoad(); static const wchar_t*RUN=L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+HWND gMain; HINSTANCE gInst; float gS=1; S gDir; RECT gMon; bool gShot=false; static UINT mShell,mTaskbar; static int tickN=0; static const wchar_t*CLS=L"NightfallMain"; static const wchar_t*VER=L"1.9.4"; const wchar_t*kVer=VER; void updateLoad(); static const wchar_t*RUN=L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 void logf(const wchar_t*f,...){ static std::mutex m; std::lock_guard<std::mutex> l(m); wchar_t b[1024]; va_list a; va_start(a,f); _vsnwprintf(b,1000,f,a); va_end(a); b[1000]=0; SYSTEMTIME t; GetLocalTime(&t); FILE*o=_wfopen((gDir+L"\\log.txt").c_str(),L"ab"); if(o){ char u[3200]; WideCharToMultiByte(CP_UTF8,0,b,-1,u,sizeof u,0,0); fprintf(o,"%02d:%02d:%02d.%03d %s\r\n",t.wHour,t.wMinute,t.wSecond,t.wMilliseconds,u); fclose(o);} }
 S fmt(const wchar_t*f,...){ wchar_t b[1024]; va_list a; va_start(a,f); _vsnwprintf(b,1023,f,a); va_end(a); b[1023]=0; return b; }
 S low(S s){ for(auto&c:s)c=(wchar_t)towlower(c); return s; }

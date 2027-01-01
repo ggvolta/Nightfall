@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Nightfall version
-      placeholder: "1.9.2"
+      placeholder: "1.9.4"
     validations: {required: true}
   - type: input
     id: windows

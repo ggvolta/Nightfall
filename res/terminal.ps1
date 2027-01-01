@@ -92,7 +92,7 @@ function global:l([string]$Path = '.') {
 }
 # "spec" shows everything about this PC. No serial numbers or addresses, so a screenshot is safe to share.
 function global:spec {
-  $cim = { param($c, $ns = 'root/cimv2') try { @(Get-CimInstance -ClassName $c -Namespace $ns -ErrorAction Stop) } catch { @() } }
+  $cim = { param($c, $ns = 'root/cimv2') try { @(Get-CimInstance -ClassName $c -Namespace $ns -OperationTimeoutSec 6 -ErrorAction Stop) } catch { @() } }
   $reg = { param($k) Get-ItemProperty $k -ErrorAction SilentlyContinue }
   $size = { param($b) if ($b -ge 1TB) { '{0:n1} TB' -f ($b / 1TB) } elseif ($b -ge 100GB) { '{0:n0} GB' -f ($b / 1GB) } else { '{0:n1} GB' -f ($b / 1GB) } }
   $tidy = { param($s) ("$s" -replace '\((R|TM|C)\)|\bCPU\b|\d+-Core Processor|@.*|\d+th Gen|Corporation|Technology Co\., Ltd\.|Co\., ?Ltd\.?|\bInc\.?', '' -replace '\s+', ' ').Trim(' ', ',') }
@@ -146,9 +146,12 @@ function global:spec {
   if (-not $on.Count) { foreach ($q in @(& $cim Win32_LogicalDiskToPartition)) { if ("$($q.Antecedent.DeviceID)" -match '#(\d+)') { $on["$($q.Dependent.DeviceID)".Substring(0, 1)] = $Matches[1] } } }
   $less = { param($b) if ($b -lt 1GB) { '{0:n0} MB' -f ($b / 1MB) } else { & $size $b } }
   $first = @{}; $lines = @()
-  foreach ($d in [IO.DriveInfo]::GetDrives()) {
+  # Every drive is asked on its own, so one that does not answer cannot hold up the rest.
+  $ask = @(foreach ($d in [IO.DriveInfo]::GetDrives()) { $p = [powershell]::Create().AddScript({ param($n) $d = [IO.DriveInfo]$n; if ("$($d.DriveType)" -in 'Fixed', 'Removable' -and $d.IsReady -and $d.TotalSize) { [pscustomobject]@{ Name = $d.Name; TotalSize = $d.TotalSize; TotalFreeSpace = $d.TotalFreeSpace } } }).AddArgument($d.Name); @{ P = $p; H = $p.BeginInvoke(); N = $d.Name } })
+  $sw = [Diagnostics.Stopwatch]::StartNew(); $mute = @()
+  $found = @(foreach ($x in $ask) { if ($x.H.AsyncWaitHandle.WaitOne([int][Math]::Max(0, 3000 - $sw.ElapsedMilliseconds))) { $x.P.EndInvoke($x.H); $x.P.Dispose() } else { $mute += $x.N.Substring(0, 2) } })
+  foreach ($d in $found) {
     try {
-      if (-not ($d.IsReady -and $d.TotalSize -and $d.DriveType -in 'Fixed', 'Removable')) { continue }
       $l = $d.Name.Substring(0, 1); $u = $d.TotalSize - $d.TotalFreeSpace; $a = & $less $u; $b = " of $(& $size $d.TotalSize)"; $id = $on[$l]; $q = ''
       if ($id -and $disks[$id]) { if ($first[$id]) { $q = "same disk as $($first[$id]):" } else { $q = "$($disks[$id].Name)  $($disks[$id].Kind)".Trim(); $first[$id] = $l } }
       $fill = ' ' * [Math]::Max(0, 18 - $a.Length - $b.Length)
@@ -158,6 +161,7 @@ function global:spec {
   # The disk's name goes at the end of the line, or just below when the window is narrow.
   $wide = -not ($lines | Where-Object { 38 + $_[2].Length -gt $room })
   foreach ($x in $lines) { if ($wide -or -not $x[2]) { [void]$rows.Add($x[0] + $(if ($x[2]) { $x[1] + '  ' + (NFc 'cdd6f4' $x[2]) })) } else { [void]$rows.Add($x[0]); [void]$rows.Add((' ' * 14) + (NFc '6c7086' $x[2])) } }
+  foreach ($m in $mute) { & $row 0xf0a0 'f38ba8' $m 'is not answering' }
   foreach ($id in ($disks.Keys | Sort-Object)) { if (-not $first[$id] -and $on.Count) { & $row 0xf0a0 '89b4fa' 'Disk' "$($disks[$id].Name)  $($disks[$id].Kind)" "$(& $size $disks[$id].Size), no drive letter" } }
 
   & $head 'Around it'

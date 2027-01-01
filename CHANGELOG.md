@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.4
+- The Recycle Bin opens at once, even when a drive is asleep or not answering. That drive's files are added when it wakes up.
+- One slow drive no longer keeps the other drives out of the Files sidebar.
+- The Task Manager and the `spec` command also open normally then, and say that a drive is not answering.
+
 ## 1.9.2
 - The first icon in the bar opens three views: vertical, horizontal and single. Each workspace remembers its own. Alt+D switches between them.
 - The Start menu, search and notification panel close when you click the desktop or the top bar.
